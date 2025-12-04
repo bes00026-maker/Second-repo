@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drawbot G-Code Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Drawbot — Image → G-Code</h1>
+
+    <div class="controls">
+      <div class="left">
+        <label class="file">
+          <input id="fileInput" type="file" accept="image/*" />
+          Choose image
+        </label>
+        <div id="dropZone" class="drop-zone">Drag & drop an image here</div>
+
+        <div class="row">
+          <label>Mode</label>
+          <select id="modeSelect">
+            <option value="vector">Vector Trace</option>
+            <option value="raster" selected>Raster Hatch</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Scale (mm per px)</label>
+          <input id="scaleInput" type="number" step="0.1" value="0.5" />
+        </div>
+
+        <div class="row">
+          <label>Threshold (0-255)</label>
+          <input id="thresholdInput" type="range" min="0" max="255" value="128" />
+          <span id="thresholdLabel">128</span>
+        </div>
+
+        <div class="row">
+          <label>Feed (mm/min)</label>
+          <input id="feedInput" type="number" value="1200" />
+        </div>
+
+        <div class="row">
+          <label>Rapid (mm/min)</label>
+          <input id="rapidInput" type="number" value="3000" />
+        </div>
+
+        <div class="row">
+          <label>Pen Up Z (mm)</label>
+          <input id="penUpInput" type="number" value="5" />
+        </div>
+
+        <div class="row">
+          <label>Pen Down Z (mm)</label>
+          <input id="penDownInput" type="number" value="0" />
+        </div>
+
+        <div class="row">
+          <button id="generateBtn">Generate G-Code</button>
+          <button id="downloadGBtn" disabled>Download .gcode</button>
+          <button id="downloadPreview" disabled>Download Preview PNG</button>
+        </div>
+
+      </div>
+
+      <div class="right">
+        <div class="preview-wrap">
+          <canvas id="previewCanvas"></canvas>
+        </div>
+        <div class="info">
+          <p id="stats">No image loaded.</p>
+        </div>
+      </div>
+    </div>
+
+    <details class="help">
+      <summary>Notes</summary>
+      <p>Defaults target GRBL-style machines (G21, G90). Pen control uses Z moves. Laser users may replace pen commands with M3/M5 as needed.</p>
+      <p>Vector Trace is a simple contour extractor (best for line art). Raster Hatch produces scanline hatches for engraving.</p>
+    </details>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
